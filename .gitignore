@@ -1,0 +1,18 @@
+# Antigravity agent & cache files
+.agents/
+.gemini/
+
+# Composer dependencies (if any)
+/vendor/
+
+# Temporary & test scripts
+render_test.php
+test_*.php
+write_*.py
+dash_output.html
+*.log
+
+# OS & Environment
+.DS_Store
+Thumbs.db
+desktop.ini

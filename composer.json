@@ -1,0 +1,16 @@
+{
+  "name": "cleanluxe/smart-laundry",
+  "description": "CleanLuxe - Smart & Premium Laundry Management System",
+  "type": "project",
+  "authors": [
+    {
+      "name": "CleanLuxe Dev Team",
+      "email": "dev@cleanluxe.local"
+    }
+  ],
+  "autoload": {
+    "psr-4": {
+      "App\\": "app/"
+    }
+  }
+}
