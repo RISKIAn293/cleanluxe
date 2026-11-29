@@ -16,3 +16,11 @@ dash_output.html
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Loose reference mockups in root
+/*refrensi*.jpg
+/*Login Bar*.jpg
+/*font*.jpg
+/*Tombol*.jpg
+/cleanluxe*.jpg
+/cleanluxe*.png

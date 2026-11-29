@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="layouts/assets/img/logo_transparent.png" alt="CleanLuxe Logo" width="120">
+</p>
+
 # 💧 CleanLuxe — Smart & Premium Laundry Management System
 
 > **Aplikasi Sistem Informasi Manajemen dan Kasir Laundry Berbasis Web (PHP OOP Native MVC)**  
@@ -6,8 +10,8 @@
 ---
 
 ## 📸 Tampilan UI/UX & Desain Sistem (Liquid Glass)
-Sistem ini dirancang mengikuti panduan referensi visual modern:
-1. **Official 3D Logo**: `cleanluxe.jpg` (Gradasi sky-blue ke pearlescent glossy white).
+Sistem ini dirancang mengikuti panduan antarmuka modern liquid-glass:
+1. **Official 3D Logo**: CleanLuxe Liquid 3D Brandmark (`layouts/assets/img/logo_transparent.png`).
 2. **Halaman Login**: *Soft Neumorphic & Frosted Glass* dengan toggle password, remember me, dan tombol aksi melayang.
 3. **Dashboard Utama**: *Deep Midnight Dark Glassmorphism* dengan floating sidebar, 4 metric cards ber-glow neon, visual grafik activity wave, dan tabel transaksi kasir.
 4. **Komponen Antarmuka**: *Liquid Glass* buttons, pill search inputs, badge status, dan toggle switch tema Gelap/Terang.
