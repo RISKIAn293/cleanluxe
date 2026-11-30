@@ -11,6 +11,7 @@ class Layanan extends Controller
 
     public function __construct()
     {
+        $this->requireAuth();
         $this->model = new LayananModel();
     }
 
@@ -54,10 +55,11 @@ class Layanan extends Controller
         $this->redirect('layanan');
     }
 
-    public function edit($id)
+    public function edit($id = 0)
     {
+        $id = (int)$id;
         $data['title'] = 'Edit Paket Layanan - CleanLuxe';
-        $data['row'] = $this->model->getById($id);
+        $data['row'] = $id > 0 ? $this->model->getById($id) : null;
 
         if (!$data['row']) {
             set_flash('error', 'Paket layanan tidak ditemukan.');
@@ -89,8 +91,13 @@ class Layanan extends Controller
         $this->redirect('layanan');
     }
 
-    public function delete($id)
+    public function delete($id = 0)
     {
+        $id = (int)$id;
+        if ($id <= 0) {
+            set_flash('error', 'ID layanan tidak valid.');
+            $this->redirect('layanan');
+        }
         $this->model->delete($id);
         set_flash('success', 'Paket layanan berhasil dihapus.');
         $this->redirect('layanan');

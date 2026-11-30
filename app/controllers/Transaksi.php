@@ -15,6 +15,7 @@ class Transaksi extends Controller
 
     public function __construct()
     {
+        $this->requireAuth();
         $this->model = new TransaksiModel();
         $this->pelangganModel = new Pelanggan();
         $this->layananModel = new Layanan();
@@ -90,10 +91,11 @@ class Transaksi extends Controller
         $this->redirect('transaksi');
     }
 
-    public function edit($id)
+    public function edit($id = 0)
     {
+        $id = (int)$id;
         $data['title'] = 'Edit Transaksi #' . $id . ' - CleanLuxe';
-        $data['row'] = $this->model->getById($id);
+        $data['row'] = $id > 0 ? $this->model->getById($id) : null;
 
         if (!$data['row']) {
             set_flash('error', 'Data transaksi tidak ditemukan.');
@@ -127,6 +129,9 @@ class Transaksi extends Controller
                 if (in_array($ext, $allowed)) {
                     $fotoNama = 'cucian_' . time() . '_' . rand(100, 999) . '.' . $ext;
                     $uploadDir = ROOT . 'layouts/assets/uploads/';
+                    if (!is_dir($uploadDir)) {
+                        mkdir($uploadDir, 0777, true);
+                    }
                     move_uploaded_file($_FILES['trans_foto']['tmp_name'], $uploadDir . $fotoNama);
                 }
             }
@@ -145,7 +150,7 @@ class Transaksi extends Controller
         $this->redirect('transaksi');
     }
 
-    public function selesai($id)
+    public function selesai($id = 0)
     {
         $id = (int)$id;
         if ($id > 0) {
@@ -157,17 +162,23 @@ class Transaksi extends Controller
         exit;
     }
 
-    public function delete($id)
+    public function delete($id = 0)
     {
+        $id = (int)$id;
+        if ($id <= 0) {
+            set_flash('error', 'ID transaksi tidak valid.');
+            $this->redirect('transaksi');
+        }
         $this->model->delete($id);
         set_flash('success', 'Transaksi berhasil dihapus.');
         $this->redirect('transaksi');
     }
 
-    public function cetak($id)
+    public function cetak($id = 0)
     {
+        $id = (int)$id;
         $data['title'] = 'Nota Pembayaran CleanLuxe #' . $id;
-        $data['trans'] = $this->model->getById($id);
+        $data['trans'] = $id > 0 ? $this->model->getById($id) : null;
 
         if (!$data['trans']) {
             set_flash('error', 'Data struk transaksi tidak ditemukan.');

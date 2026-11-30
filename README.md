@@ -61,7 +61,8 @@ Cleanluxe/
 │   │   ├── Dashboard.php     # Ringkasan statistik, omset, kapasitas, tren
 │   │   ├── Pelanggan.php     # CRUD tb_pelanggan
 │   │   ├── Layanan.php       # CRUD tb_layanan & tarif
-│   │   └── Transaksi.php     # Transaksi kasir, kalkulasi berat x tarif, cetak nota
+│   │   ├── Transaksi.php     # Transaksi kasir, kalkulasi berat x tarif, cetak nota
+│   │   └── Users.php         # CRUD tb_users (manajemen akun petugas & status aktif)
 │   ├── core/
 │   │   ├── Bootstrap.php     # Front controller URL routing
 │   │   ├── Controller.php    # Base controller (dashboard vs guest layout)

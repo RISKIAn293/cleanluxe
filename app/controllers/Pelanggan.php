@@ -11,6 +11,7 @@ class Pelanggan extends Controller
 
     public function __construct()
     {
+        $this->requireAuth();
         $this->model = new PelangganModel();
     }
 
@@ -56,10 +57,11 @@ class Pelanggan extends Controller
         $this->redirect('pelanggan');
     }
 
-    public function edit($id)
+    public function edit($id = 0)
     {
+        $id = (int)$id;
         $data['title'] = 'Edit Data Pelanggan - CleanLuxe';
-        $data['row'] = $this->model->getById($id);
+        $data['row'] = $id > 0 ? $this->model->getById($id) : null;
 
         if (!$data['row']) {
             set_flash('error', 'Data pelanggan tidak ditemukan.');
@@ -93,8 +95,13 @@ class Pelanggan extends Controller
         $this->redirect('pelanggan');
     }
 
-    public function delete($id)
+    public function delete($id = 0)
     {
+        $id = (int)$id;
+        if ($id <= 0) {
+            set_flash('error', 'ID pelanggan tidak valid.');
+            $this->redirect('pelanggan');
+        }
         $this->model->delete($id);
         set_flash('success', 'Data pelanggan berhasil dihapus.');
         $this->redirect('pelanggan');

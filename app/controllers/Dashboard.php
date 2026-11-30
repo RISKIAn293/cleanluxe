@@ -15,6 +15,7 @@ class Dashboard extends Controller
 
     public function __construct()
     {
+        $this->requireAuth();
         $this->transaksiModel = new Transaksi();
         $this->pelangganModel = new Pelanggan();
         $this->layananModel = new Layanan();

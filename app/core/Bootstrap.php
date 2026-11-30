@@ -15,7 +15,7 @@ class Bootstrap
             $segments = explode('/', $url);
 
             // Ambil nama controller
-            $pageName = ucfirst(array_shift($segments));
+            $pageName = ucfirst(strtolower(array_shift($segments)));
             $controllerClass = "App\\Controllers\\" . $pageName;
             $controllerFile = ROOT . "app/controllers/" . $pageName . ".php";
 
@@ -38,8 +38,13 @@ class Bootstrap
             }
         } else {
             // Default Controller jika URL kosong (Root)
-            $controller = new \App\Controllers\Dashboard();
-            $controller->index();
+            if (empty($_SESSION['user_id'])) {
+                $controller = new \App\Controllers\Auth();
+                $controller->index();
+            } else {
+                $controller = new \App\Controllers\Dashboard();
+                $controller->index();
+            }
         }
     }
 

@@ -115,32 +115,36 @@ class Transaksi extends Model
         $total = $harga * $berat;
         $foto = $data['trans_foto'] ?? null;
 
+        $baseFields = "trans_id_pelanggan = :pel_id, trans_id_layanan = :lay_id,
+                       trans_tgl_masuk = :tgl_masuk, trans_tgl_selesai = :tgl_selesai,
+                       trans_berat = :berat, trans_total = :total";
+        $params = [
+            ':pel_id' => (int)$data['trans_id_pelanggan'],
+            ':lay_id' => (int)$data['trans_id_layanan'],
+            ':tgl_masuk' => $data['trans_tgl_masuk'],
+            ':tgl_selesai' => $data['trans_tgl_selesai'],
+            ':berat' => $berat,
+            ':total' => $total,
+            ':id' => (int)$id,
+        ];
+
         try {
             if ($foto) {
-                $sql = "UPDATE tb_transaksi 
-                        SET trans_id_pelanggan = :pel_id, trans_id_layanan = :lay_id, 
-                            trans_tgl_masuk = :tgl_masuk, trans_tgl_selesai = :tgl_selesai, 
-                            trans_berat = :berat, trans_total = :total, trans_foto = :foto 
-                        WHERE trans_id = :id";
-                $stmt = $this->db->prepare($sql);
-                $stmt->bindParam(':foto', $foto);
-            } else {
-                $sql = "UPDATE tb_transaksi 
-                        SET trans_id_pelanggan = :pel_id, trans_id_layanan = :lay_id, 
-                            trans_tgl_masuk = :tgl_masuk, trans_tgl_selesai = :tgl_selesai, 
-                            trans_berat = :berat, trans_total = :total 
-                        WHERE trans_id = :id";
-                $stmt = $this->db->prepare($sql);
+                $stmt = $this->db->prepare("UPDATE tb_transaksi SET {$baseFields}, trans_foto = :foto WHERE trans_id = :id");
+                return $stmt->execute($params + [':foto' => $foto]);
             }
-            $stmt->bindParam(':pel_id', $data['trans_id_pelanggan'], PDO::PARAM_INT);
-            $stmt->bindParam(':lay_id', $data['trans_id_layanan'], PDO::PARAM_INT);
-            $stmt->bindParam(':tgl_masuk', $data['trans_tgl_masuk']);
-            $stmt->bindParam(':tgl_selesai', $data['trans_tgl_selesai']);
-            $stmt->bindParam(':berat', $berat, PDO::PARAM_INT);
-            $stmt->bindParam(':total', $total, PDO::PARAM_INT);
-            $stmt->bindParam(':id', $id, PDO::PARAM_INT);
-            return $stmt->execute();
+            $stmt = $this->db->prepare("UPDATE tb_transaksi SET {$baseFields} WHERE trans_id = :id");
+            return $stmt->execute($params);
         } catch (\PDOException $e) {
+            // Fallback jika database ketat 7 kolom PDF tanpa kolom trans_foto
+            if ($foto) {
+                try {
+                    $stmt = $this->db->prepare("UPDATE tb_transaksi SET {$baseFields} WHERE trans_id = :id");
+                    return $stmt->execute($params);
+                } catch (\PDOException $fallbackEx) {
+                    return false;
+                }
+            }
             return false;
         }
     }
